@@ -1,42 +1,49 @@
-import profilePic from "../../assets/profilePic.png"
+
 import ViewBar from "./viewBar";
 import ProfileSumm from "./ProfileSumm"
 import Overview from "./ProfileOptions/Overview";
+import ProfileHead from "./ProfileHead";
 
 function ViewProfile(){
-    const username = "KareemAdel4805";
-
     return(
-        <div style={{display:'flex',alignItems:'center'}}>
-
-            <div>
-                <div style={{display: 'flex', alignItems: 'center', gap: '5px'}}>
-                    <img src={profilePic}
-                    alt= "ProfilePic" 
-                    style={{
-                    width:'50px',
-                    height: '50px',
-                    borderRadius:'30px'
-                    }}></img>
-                    <div style={textstyle}>
-                        {username}
-                        <br></br>
-                        u/{username}
-                    </div>
+        <div style={styles.pageWrapper}>
+            <div style={styles.contentContainer}>
+                <div style={styles.leftColumn}>
+                    <ProfileHead />
+                    <ViewBar />
+                    <Overview />
                 </div>
-                
-                <ViewBar />
-                <Overview />
+                <div style={styles.rightSidebar}>
+                    <ProfileSumm />
+                </div>
             </div>
-
-            <ProfileSumm/>
-
         </div>
     );
 }
 
-const textstyle = {
-    color: '#adafba'
-}
+const styles = {
+    pageWrapper: {
+      minHeight: '100vh',
+      backgroundColor: '#0e1113',
+      display: 'flex',
+      justifyContent: 'center',
+      padding: '24px 16px',
+    },
+    contentContainer: {
+      width: '100%',
+      maxWidth: '1120px',
+      display: 'flex',
+      gap: '32px',
+      alignItems: 'flex-start',
+    },
+    leftColumn: {
+      flex: 1,
+    },
+    rightSidebar: {
+      width: '312px',
+      flexShrink: 0,
+    },
+  };
+
 
 export default ViewProfile

@@ -7,7 +7,7 @@ function Overview(){
 
     return(
         <div>
-            <Link to="/" style={{textDecoration:'none'}}>
+            <Link to="/settings" style={{textDecoration:'none'}}>
                 <div style={styles.bannerCard}>
                         <div style={styles.bannerLeft}>
                             <img

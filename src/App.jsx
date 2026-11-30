@@ -13,6 +13,7 @@ import History from './pages/ViewProfile/ProfileOptions/History.jsx';
 import Hidden from './pages/ViewProfile/ProfileOptions/Hidden.jsx';
 import Upvoted from'./pages/ViewProfile/ProfileOptions/Upvoted.jsx';
 import Downvoted from './pages/ViewProfile/ProfileOptions/Downvoted.jsx';
+import Settings from './pages/Settings/Settings.jsx';
 
 function App() {
 
@@ -35,6 +36,7 @@ function App() {
         <Route path={`/user/${username}/hidden`} element={<Hidden />}/>
         <Route path={`/user/${username}/upvoted`} element={<Upvoted />}/>
         <Route path={`/user/${username}/downvoted`} element={<Downvoted />}/>
+        <Route path="/settings" element={<Settings />}></Route>
       </Routes>
     </div>
   )

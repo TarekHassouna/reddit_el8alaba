@@ -1,95 +1,96 @@
-import profilePic from "../../../assets/profilePic.png"
-import ViewBar from "../viewBar"
-import ProfileSumm from "../ProfileSumm"
 import eyeIcon from "../../../assets/view.png"
 import slider from "../../../assets/slider.png"
 import emptySnoo from "../../../assets/reddit-snoo.png"
-import { Link } from "react-router-dom"
-
-const textstyle = {
-    color: '#adafba'
-}
+import { Link } from "react-router-dom";
+import ViewBar from "../viewBar";
+import ProfileSumm from "../ProfileSumm"
+import ProfileHead from "../ProfileHead";
 
 function Posts(){
-    const username = "KareemAdel4805";
-    return (
-            <div style={{display:'flex',alignItems:'center'}}>
+    return(
+        <div style={styles.pageWrapper}>
+            <div style={styles.contentContainer}>
+                <div style={styles.leftColumn}>
+                    <ProfileHead />
+                    <ViewBar />
+                    <div>
+                      <Link to="/settings" style={{textDecoration:'none'}}>
+                      <div style={styles.bannerCard}>
+                              <div style={styles.bannerLeft}>
+                                  <img
+                                      src={eyeIcon}
+                                      alt="Visibility"
+                                      style={{ width: '18px', height: '18px', objectFit: 'contain' }}
+                                  />
+                                  <p style={{ fontSize: '14px', fontWeight: 500,  color:'#ffffff'}}>Showing all posts</p>
+                              </div>
+                          
+                      </div>
+                      </Link>
 
-            <div>
-                <div style={{display: 'flex', alignItems: 'center', gap: '5px'}}>
-                    <img src={profilePic}
-                    alt= "ProfilePic" 
-                    style={{
-                    width:'50px',
-                    height: '50px',
-                    borderRadius:'30px'
-                    }}></img>
-                    <div style={textstyle}>
-                        {username}
-                        <br></br>
-                        u/{username}
-                    </div>
+
+                      <div style={styles.actionBar}>
+                          <Link to="/submit" style={styles.create}>
+                              + Create Post
+                          </Link>
+                          <button style={styles.filterBtn} title="Sort and Filter">
+                          <img
+                              src={slider}
+                              alt="Filter"
+                              style={{ width: '16px', height: '16px', objectFit: 'contain' }}
+                          />
+                          </button>
+                      </div>
+
+                      <hr style={styles.divider} />
+
+                      <div style={styles.emptyState}>
+                          <img
+                          src={emptySnoo}
+                          alt="No posts illustration"
+                          style={{ width: '110px', height: '110px', objectFit: 'contain' }}
+                          />
+                          <h2 style={styles.emptyTitle}>You don't have any posts yet</h2>
+                          <p style={styles.emptySubtitle}>
+                          Once you post to a community, it'll show up here. If you'd rather
+                          <br />
+                          hide your posts, update your settings.
+                          </p>
+                          <button style={styles.updateSettingsBtn}>Update Settings</button>
+                      </div>
+                  </div>
                 </div>
-                
-                <ViewBar />
-
-                 <div>
-                    <Link to="/" style={{textDecoration:'none'}}>
-                    <div style={styles.bannerCard}>
-                            <div style={styles.bannerLeft}>
-                                <img
-                                    src={eyeIcon}
-                                    alt="Visibility"
-                                    style={{ width: '18px', height: '18px', objectFit: 'contain' }}
-                                />
-                                <p style={{ fontSize: '14px', fontWeight: 500,  color:'#ffffff'}}>Showing all posts</p>
-                            </div>
-                        
-                    </div>
-                    </Link>
-
-
-                    <div style={styles.actionBar}>
-                        <Link to="/submit" style={styles.create}>
-                            + Create Post
-                        </Link>
-                        <button style={styles.filterBtn} title="Sort and Filter">
-                        <img
-                            src={slider}
-                            alt="Filter"
-                            style={{ width: '16px', height: '16px', objectFit: 'contain' }}
-                        />
-                        </button>
-                    </div>
-
-                    <hr style={styles.divider} />
-
-                    <div style={styles.emptyState}>
-                        <img
-                        src={emptySnoo}
-                        alt="No posts illustration"
-                        style={{ width: '110px', height: '110px', objectFit: 'contain' }}
-                        />
-                        <h2 style={styles.emptyTitle}>You don't have any posts yet</h2>
-                        <p style={styles.emptySubtitle}>
-                        Once you post to a community, it'll show up here. If you'd rather
-                        <br />
-                        hide your posts, update your settings.
-                        </p>
-                        <button style={styles.updateSettingsBtn}>Update Settings</button>
-                    </div>
+                <div style={styles.rightSidebar}>
+                    <ProfileSumm />
                 </div>
             </div>
-
-            <ProfileSumm/>
-
         </div>
-       
     );
 }
 
-const styles={
-create: {
+const styles = {
+    pageWrapper: {
+      minHeight: '100vh',
+      backgroundColor: '#0e1113',
+      display: 'flex',
+      justifyContent: 'center',
+      padding: '24px 16px',
+    },
+    contentContainer: {
+      width: '100%',
+      maxWidth: '1120px',
+      display: 'flex',
+      gap: '32px',
+      alignItems: 'flex-start',
+    },
+    leftColumn: {
+      flex: 1,
+    },
+    rightSidebar: {
+      width: '312px',
+      flexShrink: 0,
+    },
+        create: {
     color: '#ffffff',
     textdecoration: 'none',
     fontweight: '700',
@@ -97,7 +98,7 @@ create: {
     padding: '8px 16px',
     borderRadius: '999px',
     border: '1px solid #5c6165',
-},
+    },
   bannerCard: {
     backgroundColor: '#04090a',
     borderRadius: '10px',
@@ -175,6 +176,7 @@ create: {
     fontWeight: 600,
     cursor: 'pointer',
   },
-}
+  };
+
 
 export default Posts

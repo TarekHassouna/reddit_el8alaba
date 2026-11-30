@@ -43,6 +43,7 @@ function ProfileMenu(){
                     padding: '6px 0',
                     display: 'flex',
                     flexDirection: 'column',
+                    zIndex: 1000,
                     }}
                 >
 
@@ -63,7 +64,7 @@ function ProfileMenu(){
                     </div>
                 </Link>
 
-                <Link to="/" style={{...menuItemStyle, display: 'flex', alignItems: 'center', gap: '5px'}}>
+                <Link to="/settings" style={{...menuItemStyle, display: 'flex', alignItems: 'center', gap: '5px'}}>
                     <div style={{display:'flex', gap:'1px'}}>
                         <img src={settings} alt="settings" style={{width:'20px', height:'20px', padding:'6px 0 0 6px'}}></img>
                         <div style={menuItemStyle}>Settings</div>

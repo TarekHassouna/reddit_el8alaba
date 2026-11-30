@@ -11,15 +11,7 @@ function ProfileSumm(){
     return(
         <div style={styles.sidebar}>
           <div style={styles.sidebarCard}>
-            <div style={styles.coverBanner}>
-              <button style={styles.coverEditBtn} title="Change Banner">
-                <img
-                  src={imageAddIcon}
-                  alt="Edit Banner"
-                  style={styles.smallIconImg}
-                />
-              </button>
-            </div>
+            <div style={styles.coverBanner}></div>
 
             <div style={styles.sidebarBody}>
               <h2 style={styles.sidebarUsername}>{username}</h2>
@@ -142,20 +134,6 @@ const styles = {
     height: '110px',
     background: 'linear-gradient(180deg, #d3d3d3 0%, #2f3030 75%, #04090a 100%)',
     position: 'relative',
-  },
-  coverEditBtn: {
-    position: 'absolute',
-    top: '12px',
-    right: '12px',
-    width: '32px',
-    height: '32px',
-    borderRadius: '50%',
-    backgroundColor: 'rgba(255, 255, 255, 0.75)',
-    border: 'none',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    cursor: 'pointer',
   },
   sidebarBody: {
     padding: '8px 18px 20px 18px',

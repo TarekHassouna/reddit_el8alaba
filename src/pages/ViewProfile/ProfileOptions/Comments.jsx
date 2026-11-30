@@ -1,80 +1,83 @@
-import profilePic from "../../../assets/profilePic.png"
+import ProfileHead from "../ProfileHead"
 import ViewBar from "../viewBar"
 import ProfileSumm from "../ProfileSumm"
 import eyeIcon from "../../../assets/view.png"
 import emptySnoo from "../../../assets/reddit-snoo.png"
-import { Link } from "react-router-dom"
-
-const textstyle = {
-    color: '#adafba'
-}
+import { Link } from "react-router-dom";
 
 function Comments(){
-    const username = "KareemAdel4805";
-    return (
-            <div style={{display:'flex',alignItems:'center'}}>
+    return(
+        <div style={styles.pageWrapper}>
+            <div style={styles.contentContainer}>
+                <div style={styles.leftColumn}>
+                    <ProfileHead />
+                    <ViewBar />
 
-            <div>
-                <div style={{display: 'flex', alignItems: 'center', gap: '5px'}}>
-                    <img src={profilePic}
-                    alt= "ProfilePic" 
-                    style={{
-                    width:'50px',
-                    height: '50px',
-                    borderRadius:'30px'
-                    }}></img>
-                    <div style={textstyle}>
-                        {username}
-                        <br></br>
-                        u/{username}
-                    </div>
+                    <div>
+                      <Link to="/settings" style={{textDecoration:'none'}}>
+                      <div style={styles.bannerCard}>
+                              <div style={styles.bannerLeft}>
+                                  <img
+                                      src={eyeIcon}
+                                      alt="Visibility"
+                                      style={{ width: '18px', height: '18px', objectFit: 'contain' }}
+                                  />
+                                  <p style={{ fontSize: '14px', fontWeight: 500,  color:'#ffffff'}}>Showing all comments</p>
+                              </div>
+                          
+                      </div>
+                      </Link>
+
+                      <hr style={styles.divider} />
+
+                      <div style={styles.emptyState}>
+                          <img
+                          src={emptySnoo}
+                          alt="No posts illustration"
+                          style={{ width: '110px', height: '110px', objectFit: 'contain' }}
+                          />
+                          <h2 style={styles.emptyTitle}>You don't have any Comments yet</h2>
+                          <p style={styles.emptySubtitle}>
+                          Once you comment in a community, it'll show up here. If you'd rather
+                          <br />
+                          hide your comments, update your settings.
+                          </p>
+                          <button style={styles.updateSettingsBtn}>Update Settings</button>
+                      </div>
+                  </div>
+
                 </div>
-                
-                <ViewBar />
-
-                 <div>
-                    <Link to="/" style={{textDecoration:'none'}}>
-                    <div style={styles.bannerCard}>
-                            <div style={styles.bannerLeft}>
-                                <img
-                                    src={eyeIcon}
-                                    alt="Visibility"
-                                    style={{ width: '18px', height: '18px', objectFit: 'contain' }}
-                                />
-                                <p style={{ fontSize: '14px', fontWeight: 500,  color:'#ffffff'}}>Showing all comments</p>
-                            </div>
-                        
-                    </div>
-                    </Link>
-
-                    <hr style={styles.divider} />
-
-                    <div style={styles.emptyState}>
-                        <img
-                        src={emptySnoo}
-                        alt="No posts illustration"
-                        style={{ width: '110px', height: '110px', objectFit: 'contain' }}
-                        />
-                        <h2 style={styles.emptyTitle}>You don't have any Comments yet</h2>
-                        <p style={styles.emptySubtitle}>
-                        Once you comment in a community, it'll show up here. If you'd rather
-                        <br />
-                        hide your comments, update your settings.
-                        </p>
-                        <button style={styles.updateSettingsBtn}>Update Settings</button>
-                    </div>
+                <div style={styles.rightSidebar}>
+                    <ProfileSumm />
                 </div>
             </div>
-
-            <ProfileSumm/>
-
         </div>
-       
     );
 }
 
-const styles={
-  bannerCard: {
+const styles = {
+    pageWrapper: {
+      minHeight: '100vh',
+      backgroundColor: '#0e1113',
+      display: 'flex',
+      justifyContent: 'center',
+      padding: '24px 16px',
+    },
+    contentContainer: {
+      width: '100%',
+      maxWidth: '1120px',
+      display: 'flex',
+      gap: '32px',
+      alignItems: 'flex-start',
+    },
+    leftColumn: {
+      flex: 1,
+    },
+    rightSidebar: {
+      width: '312px',
+      flexShrink: 0,
+    },
+    bannerCard: {
     backgroundColor: '#04090a',
     borderRadius: '10px',
     padding: '14px 18px',
@@ -123,6 +126,7 @@ const styles={
     fontWeight: 600,
     cursor: 'pointer',
   },
-}
+  };
+
 
 export default Comments
