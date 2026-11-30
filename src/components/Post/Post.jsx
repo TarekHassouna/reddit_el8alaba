@@ -49,7 +49,7 @@ function Post({ post, showAuthor = false }) {
 
           <div>
             <div className="post-line">
-              <span className="community-view" onClick={() => {
+              <span className="community-view" onClick={(e) => {
                  e.stopPropagation();
                 navigate(`/r/${post.community}`)}}>
                 r/{post.community}
@@ -75,7 +75,7 @@ function Post({ post, showAuthor = false }) {
       onClick={() => navigate(`/post/${post.id}`)}
     >
       <div className="post-header">
-        <span className="community" onClick={() => {
+        <span className="community" onClick={(e) => {
            e.stopPropagation();
                 navigate(`/r/${post.community}`)}}>r/{post.community}</span>
         <span className="time">{timeAgo(post.createdAt)}</span>

@@ -1,18 +1,30 @@
 import "./ViewCommunity.css";
+import { useState } from "react";
 import { useParams } from "react-router-dom";
-import { getPostsByCommunity } from "../../api/postsApi";
+import { getPostByCommunity } from "../../api/postsApi";
+import { getCommunityByName } from "../../api/communitiesApi.js";
 import Post from "../../components/Post/Post";
+import JoinButton from "../../components/JoinButton/JoinButton.jsx";
 import ProfilePic from "../../assets/ProfilePic.png";
 
 function ViewCommunity() {
-  const { community } = useParams();
-  const posts = getPostsByCommunity(community);
+  const { community: name } = useParams();
+  const [, setRefresh] = useState(0);
+
+  const community = getCommunityByName(name);
+  const posts = getPostByCommunity(name);
 
   return (
     <div className="community-page">
       <div className="community-banner">
         <img className="community-icon" src={ProfilePic} alt="" />
-        <h1 className="community-name">r/{community}</h1>
+        <h1 className="community-name">r/{name}</h1>
+        {community && (
+          <JoinButton
+            community={community}
+            onChange={() => setRefresh((n) => n + 1)}
+          />
+        )}
       </div>
 
       {posts.length === 0 ? (

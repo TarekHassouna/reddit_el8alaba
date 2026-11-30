@@ -1,5 +1,5 @@
 let posts = [];
-
+import { getCommunityByName } from "./communitiesApi";
 export function getPosts() {
   return posts;
 }
@@ -28,5 +28,5 @@ export function votePost(id, userVote) {
   if (post) post.userVote = userVote;
 }
 export function getPostByCommunity(community) {
-  return posts.filter((p) => p.community === community);
+  return posts.filter((p) => p.community === (getCommunityByName(community)?.name)??community);
 }

@@ -43,7 +43,7 @@ function App() {
         <Route path={`/user/${username}/downvoted`} element={<Downvoted />}/>
         <Route path="/settings" element={<Settings />}></Route>
         <Route path="/communities/create" element={<CreateCommunity />}></Route>
-        <Route path="/r/:communityName" element={<CommunityPlaceholder />} />
+     
       </Routes>
     </div>
   )
