@@ -1,0 +1,35 @@
+.view-page {
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.view-top {
+  position: relative;
+}
+
+.view-back {
+  position: absolute;
+  left: -52px;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  background: #1a282d;
+  color: #d7dadc;
+  border: none;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+}
+.view-post {
+  width: 100%;
+}
+
+.view-back:hover {
+  background: #2a3236;
+}
+
+.view-post {
+  flex: 1;
+  min-width: 0;
+}

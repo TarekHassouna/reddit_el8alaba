@@ -15,6 +15,8 @@ import Upvoted from'./pages/ViewProfile/ProfileOptions/Upvoted.jsx';
 import Downvoted from './pages/ViewProfile/ProfileOptions/Downvoted.jsx';
 import Settings from './pages/Settings/Settings.jsx';
 import CreateCommunity from './pages/CreateCommunity/CreateCommunity.jsx';
+import ViewCommunity from './pages/ViewCommunity/ViewCommunity.jsx';
+import ViewPost from './pages/ViewPost/ViewPost.jsx';
 
 function App() {
 
@@ -29,7 +31,9 @@ function App() {
         <Route path="/submit" element={<CreatePost />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
+        <Route path="/post/:id" element={<ViewPost />} />
         <Route path={`/user/${username}`} element={<ViewProfile />}/>
+        <Route path="/r/:community" element={<ViewCommunity />} />
         <Route path={`/user/${username}/Posts`} element={<Posts />}/>
         <Route path={`/user/${username}/comments`} element={<Comments />}/>
         <Route path={`/user/${username}/saved`} element={<Saved />}/>

@@ -8,7 +8,10 @@ function Arrows({ onUpvote, onDownvote, votes, userVote }) {
 
   return (
     <div className={bar}>
-      <button className="vote-btn" onClick={onUpvote}>
+      <button className="vote-btn" onClick={(e) => {
+        e.stopPropagation();
+        onUpvote();
+      }}>
         <svg viewBox="0 0 24 24" width="20" height="20">
           <path className={upIcon} d="M12 3 L21 13 H15 V21 H9 V13 H3 Z" />
         </svg>
@@ -16,7 +19,10 @@ function Arrows({ onUpvote, onDownvote, votes, userVote }) {
 
       <span className="vote-count">{votes}</span>
 
-      <button className="vote-btn" onClick={onDownvote}>
+      <button className="vote-btn" onClick={(e) => {
+        e.stopPropagation();
+        onDownvote();
+      }}>
         <svg viewBox="0 0 24 24" width="20" height="20">
           <path className={downIcon} d="M12 21 L3 11 H9 V3 H15 V11 H21 Z" />
         </svg>
