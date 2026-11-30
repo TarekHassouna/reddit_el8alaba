@@ -2,8 +2,7 @@ import "./arrows.css";
 
 function Arrows({ onUpvote, onDownvote, votes, userVote }) {
     console.log("userVote:", userVote);
-  const bar =
-    userVote === 1 ? "vote-bar bar-up" : userVote === -1 ? "vote-bar bar-down" : "vote-bar";
+  const bar = userVote === 1 ? "vote-bar bar-up" : userVote === -1 ? "vote-bar bar-down" : "vote-bar";
   const upIcon = userVote === 1 ? "vote-icon icon-filled" : "vote-icon";
   const downIcon = userVote === -1 ? "vote-icon icon-filled" : "vote-icon";
 
