@@ -14,6 +14,7 @@ import Hidden from './pages/ViewProfile/ProfileOptions/Hidden.jsx';
 import Upvoted from'./pages/ViewProfile/ProfileOptions/Upvoted.jsx';
 import Downvoted from './pages/ViewProfile/ProfileOptions/Downvoted.jsx';
 import Settings from './pages/Settings/Settings.jsx';
+import CreateCommunity from './pages/CreateCommunity/CreateCommunity.jsx';
 
 function App() {
 
@@ -37,6 +38,8 @@ function App() {
         <Route path={`/user/${username}/upvoted`} element={<Upvoted />}/>
         <Route path={`/user/${username}/downvoted`} element={<Downvoted />}/>
         <Route path="/settings" element={<Settings />}></Route>
+        <Route path="/communities/create" element={<CreateCommunity />}></Route>
+        <Route path="/r/:communityName" element={<h2>Community page (req 6)</h2>} />
       </Routes>
     </div>
   )

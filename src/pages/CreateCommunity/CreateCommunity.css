@@ -1,0 +1,108 @@
+.cc-page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  font-family: Arial, sans-serif;
+  color: #eef1f3;
+}
+
+.cc-heading {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 20px;
+}
+
+.cc-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.cc-name-wrap {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.cc-prefix {
+  position: absolute;
+  left: 16px;
+  top: 13px;
+  color: #8ba2ad;
+}
+
+.cc-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: transparent;
+  border: 1px solid #2a3236;
+  border-radius: 16px;
+  color: #eef1f3;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.cc-name-input {
+  padding-left: 36px;   /* room for the "r/" prefix */
+  padding-right: 64px;  /* room for the counter */
+  margin-bottom: 0;
+}
+
+.cc-input:focus {
+  outline: none;
+  border-color: #8ba2ad;
+}
+
+.cc-counter {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #8ba2ad;
+}
+
+.cc-error {
+  color: #ea0027;
+  font-size: 12px;
+  margin: 0 0 16px;
+}
+
+.cc-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.cc-cancel,
+.cc-submit {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cc-cancel {
+  background: #1a282d;
+  color: #eef1f3;
+}
+
+.cc-submit {
+  background: #0045ac;
+  color: #fff;
+}
+
+.cc-submit:hover:not(:disabled) {
+  background: #0053cc;
+}
+
+.cc-submit:disabled {
+  background: #1a282d;
+  color: #5c6c74;
+  cursor: not-allowed;
+}

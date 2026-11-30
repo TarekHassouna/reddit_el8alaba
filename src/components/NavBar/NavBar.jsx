@@ -20,6 +20,9 @@ function NavBar() {
         <Link to="/submit" className="navbar-create">
           + Create
         </Link>
+        <Link to="/communities/create" className="navbar-create">
+          Create community
+        </Link>
         <ProfileMenu />
 
       </div>

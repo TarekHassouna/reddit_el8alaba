@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createPost } from "../../api/postsApi.js";
+import {getCommunities} from "../../api/communitiesApi.js";
 import "./CreatePost.css";
 
 function CreatePost() {
@@ -8,6 +9,7 @@ function CreatePost() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const navigate = useNavigate();
+  const communities = getCommunities();
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -27,8 +29,12 @@ function CreatePost() {
           onChange={(e) => setCommunity(e.target.value)}
         >
           <option value="">Choose a community</option>
-          <option value="reactjs">r/reactjs</option>
-          <option value="programming">r/programming</option>
+          {communities.map((c) => (
+          <option key={c.id} value={c.name}>
+            r/{c.name}
+          </option>
+    
+))}
         </select>
 
         <div className="cp-title-wrap">
