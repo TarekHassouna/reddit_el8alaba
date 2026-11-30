@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createPost } from "../../api/postsApi.js";
-import {getCommunities} from "../../api/communitiesApi.js";
+import { getJoinedCommunities } from "../../api/communitiesApi.js";
 import "./CreatePost.css";
 
 function CreatePost() {
@@ -9,7 +9,7 @@ function CreatePost() {
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const navigate = useNavigate();
-  const communities = getCommunities();
+  const communities = getJoinedCommunities();
 
   function handleSubmit(e) {
     e.preventDefault();

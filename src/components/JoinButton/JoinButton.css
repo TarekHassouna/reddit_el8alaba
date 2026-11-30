@@ -1,0 +1,50 @@
+.jb-button {
+  background: #0045ac;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.jb-button:hover {
+  background: #0053cc;
+}
+
+/* Joined state: outlined */
+.jb-joined {
+  background: transparent;
+  color: #eef1f3;
+  border: 1px solid #5c6c74;
+}
+
+.jb-joined:hover {
+  background: transparent;
+  border-color: #ea0027;
+  color: #ea0027;
+}
+
+/* Show "Joined" normally, swap to "Leave" on hover */
+.jb-label-leave {
+  display: none;
+}
+
+.jb-joined:hover .jb-label-joined {
+  display: none;
+}
+
+.jb-joined:hover .jb-label-leave {
+  display: inline;
+}
+
+.jb-mod {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid #2a3236;
+  border-radius: 999px;
+  color: #8ba2ad;
+  font-size: 14px;
+  font-weight: 700;
+}

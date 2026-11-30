@@ -15,6 +15,7 @@ import Upvoted from'./pages/ViewProfile/ProfileOptions/Upvoted.jsx';
 import Downvoted from './pages/ViewProfile/ProfileOptions/Downvoted.jsx';
 import Settings from './pages/Settings/Settings.jsx';
 import CreateCommunity from './pages/CreateCommunity/CreateCommunity.jsx';
+import CommunityPlaceholder from "./pages/Community/CommunityPlaceholder.jsx";
 
 function App() {
 
@@ -39,7 +40,7 @@ function App() {
         <Route path={`/user/${username}/downvoted`} element={<Downvoted />}/>
         <Route path="/settings" element={<Settings />}></Route>
         <Route path="/communities/create" element={<CreateCommunity />}></Route>
-        <Route path="/r/:communityName" element={<h2>Community page (req 6)</h2>} />
+        <Route path="/r/:communityName" element={<CommunityPlaceholder />} />
       </Routes>
     </div>
   )
