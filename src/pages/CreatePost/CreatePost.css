@@ -12,14 +12,14 @@
   margin: 0 0 20px;
 }
 
-/* No white box: the form sits on the dark page */
+
 .cp-card {
   background: transparent;
   border: none;
   padding: 0;
 }
 
-/* Rounded pill, like "Select Community" */
+
 .cp-select {
   padding: 10px 16px;
   margin-bottom: 20px;
